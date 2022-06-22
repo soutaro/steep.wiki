@@ -1,4 +1,8 @@
+This is a quick list of features and the planned version numbers to ship the feature.
+
 # Future
+
+This is features without specific plan of release.
 
 * Better completion in Ruby code
 * Better completion in RBS
@@ -13,6 +17,7 @@
 # 1.1
 
 * Flexible flow-sensitive typing ([#590](https://github.com/soutaro/steep/issues/590))
+* `steep watch` with interactive filtering
 
 # 1.2
 
