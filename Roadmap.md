@@ -9,7 +9,6 @@ This is features without specific plan of release.
 * Variables over method parameter types
 * Top type assumption
 * Ruby >3 syntax
-* Better masgn/block arg support
 * Inline RBS declaration
 * Ractor based concurrency
 * Better type-case on union with method return type
@@ -17,11 +16,12 @@ This is features without specific plan of release.
 # 1.1
 
 * Flexible flow-sensitive typing ([#590](https://github.com/soutaro/steep/issues/590))
-* `steep watch` with interactive filtering
 
 # 1.2
 
 * Proc/Block typing with `self` type
+* `steep watch` with interactive filtering
+* Better masgn/block arg support
 
 # 1.3
 
