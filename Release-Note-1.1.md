@@ -58,3 +58,9 @@ end
 ```
 
 Note that there is no validation, enforcement, or proof that the implementations of _pure_ methods are actually pure. You may define your custom implementation of `#phone` method even if it is defined by `attr_reader` in RBS. Another thread may change the value of `@phone`. It's an assumption defined in RBS to make your coding easier.
+
+## New Ruby diagnostic
+
+* `Ruby::UnknownInstanceVariable` is introduced for unknown instance variables
+* `Ruby::UnknownGlobalVariable` is introduced for unknown global variables
+* `Ruby::MultipleAssignmentConversionError` is introduced for the case `#to_a` or `#to_ary` is defined and doesn't return Array
