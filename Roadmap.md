@@ -1,5 +1,16 @@
 This is a quick list of features and the planned version numbers to ship the feature.
 
+# 1.2
+
+* Proc/Block typing with `self` type
+* `steep watch` with interactive filtering
+* Better block arg support
+* Single file type checking
+
+# 1.3
+
+* Casting in Ruby code
+
 # Future
 
 This is features without specific plan of release.
@@ -13,16 +24,9 @@ This is features without specific plan of release.
 * Ractor based concurrency
 * Better type-case on union with method return type
 
-# 1.1
+----
+
+# 1.1 - 2022-07-27
 
 * Flexible flow-sensitive typing ([#590](https://github.com/soutaro/steep/issues/590))
 
-# 1.2
-
-* Proc/Block typing with `self` type
-* `steep watch` with interactive filtering
-* Better masgn/block arg support
-
-# 1.3
-
-* Casting in Ruby code
