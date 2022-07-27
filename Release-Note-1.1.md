@@ -1,4 +1,4 @@
-**Steep 1.1.0.pre.1 is the latest version of Steep 1.1.**
+**Steep 1.1.0 is the latest version of Steep 1.1.**
 
 Some of the highlights in Steep 1.1 are:
 
@@ -6,10 +6,10 @@ Some of the highlights in Steep 1.1 are:
 2. Better multiple assignment type checking ([\#605](https://github.com/soutaro/steep/pull/605))
 3. Fixing various generics problems
 
-You can install it with `$ gem install steep --pre` or using bundler.
+You can install it with `$ gem install steep` or using bundler.
 
 ```
-gem 'steep', '~> 1.1.pre'
+gem 'steep', '~> 1.1.0'
 ```
 
 See the [CHANGELOG](https://github.com/soutaro/steep/blob/master/CHANGELOG.md) for the details.
