@@ -14,7 +14,7 @@ gem 'steep', '~> 1.1.0'
 
 See the [CHANGELOG](https://github.com/soutaro/steep/blob/master/CHANGELOG.md) for the details.
 
-## Type refinement with method calls [#590](https://github.com/soutaro/steep/issues/590)
+## Type narrowing on method calls [#590](https://github.com/soutaro/steep/issues/590)
 
 This has been one of the most frequently requested feature.
 
@@ -33,7 +33,7 @@ end
 `account.phone` is a method call and it may return different values among calls. The _sound/correct/safe_ analysis cannot assume it returns the same value on next call.
 
 Steep is trying to relax the limitation.
-Steep assumes a method call will return the same value if it can be detected as _pure_.
+Steep assumes a method call will return the same value if it detect it is _pure_.
 
 _pure_ is a concept related to [Pure function](https://en.wikipedia.org/wiki/Pure_function), and defined as follows in Steep:
 
