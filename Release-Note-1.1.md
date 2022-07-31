@@ -1,4 +1,4 @@
-**Steep 1.1.0 is the latest version of Steep 1.1.**
+**Steep `1.1.1` is the latest version of Steep 1.1.**
 
 Some of the highlights in Steep 1.1 are:
 
@@ -9,7 +9,7 @@ Some of the highlights in Steep 1.1 are:
 You can install it with `$ gem install steep` or using bundler.
 
 ```
-gem 'steep', '~> 1.1.0'
+gem 'steep', '~> 1.1.1'
 ```
 
 See the [CHANGELOG](https://github.com/soutaro/steep/blob/master/CHANGELOG.md) for the details.
