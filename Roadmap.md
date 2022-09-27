@@ -3,7 +3,6 @@ This is a quick list of features and the planned version numbers to ship the fea
 # 1.2
 
 * Proc/Block typing with `self` type
-* `steep watch` with interactive filtering
 * Better block arg support
 * Single file type checking
 
@@ -23,6 +22,7 @@ This is features without specific plan of release.
 * Inline RBS declaration
 * Ractor based concurrency
 * Better type-case on union with method return type
+* `steep watch` with interactive filtering
 
 ----
 
