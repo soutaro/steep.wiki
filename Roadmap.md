@@ -1,11 +1,5 @@
 This is a quick list of features and the planned version numbers to ship the feature.
 
-# 1.2
-
-* Proc/Block typing with `self` type
-* Better block arg support
-* Single file type checking
-
 # 1.3
 
 * Casting in Ruby code
@@ -30,3 +24,8 @@ This is features without specific plan of release.
 
 * Flexible flow-sensitive typing ([#590](https://github.com/soutaro/steep/issues/590))
 
+# 1.2 - 2022-10-08
+
+* Proc/Block typing with `self` type
+* Better block arg support
+* Single file type checking
