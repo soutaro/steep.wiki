@@ -1,4 +1,4 @@
-**Steep `1.2.0` is the latest version of Steep 1.2.**
+**Steep `1.2.1` is the latest version of Steep 1.2.**
 
 Some of the highlights in Steep 1.2 are:
 
