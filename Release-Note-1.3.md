@@ -4,9 +4,9 @@
 
 Some of the highlights in Steep 1.3 are:
 
-1. Add type assertion syntax ()
-2. Add type application syntax ()
-3. Fork when available for quicker startup ()
+1. Add type assertion syntax ([#665](https://github.com/soutaro/steep/pull/665))
+2. Add type application syntax ([#670](https://github.com/soutaro/steep/pull/670))
+3. Fork when available for quicker startup ([#664](https://github.com/soutaro/steep/pull/664))
 
 You can install it with `$ gem install steep --pre` or using Bundler.
 
