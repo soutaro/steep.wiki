@@ -1,14 +1,10 @@
-**Draft**
-
-**Steep `1.3.0.pre.1` is the latest version of Steep 1.3.**
+**Steep `1.3.0.pre.2` is the latest version of Steep 1.3.**
 
 Some of the highlights in Steep 1.3 are:
 
 1. Add type assertion syntax ([#665](https://github.com/soutaro/steep/pull/665))
 2. Add type application syntax ([#670](https://github.com/soutaro/steep/pull/670))
-3. Fork when available for quicker startup ([#664](https://github.com/soutaro/steep/pull/664))
-
-You can install it with `$ gem install steep --pre` or using Bundler.
+3. Performance improvement ([#664](https://github.com/soutaro/steep/pull/664), [\#671](https://github.com/soutaro/steep/pull/671), [\#673](https://github.com/soutaro/steep/pull/673), [\#674](https://github.com/soutaro/steep/pull/674))
 
 ```
 gem 'steep', '~> 1.3.0.pre'
@@ -16,51 +12,38 @@ gem 'steep', '~> 1.3.0.pre'
 
 See the [CHANGELOG](https://github.com/soutaro/steep/blob/master/CHANGELOG.md) for the details.
 
-## Support type checking block/proc self type binding
+## Add type assertion and type application syntax
 
-[RBS 2.7](https://github.com/ruby/rbs/wiki/Release-Note-2.7#self-type-bindings-in-procs-and-blocks) introduces new syntax that allows defining the type of `instance_eval` -- the `self` inside block is bound to another object. Steep 1.2 supports type checking method calls with *self-type-binding*.
+Steep 1.3 introduces two inline type annotations for *type assertion* and *type application*.
 
-<img width="889" alt="Type checking #instance_eval call" src="https://user-images.githubusercontent.com/139089/194706703-08364412-3738-4934-abdc-ab4a988233f5.png">
-
-Note that blocks/procs with self-type-binding are incomaptible with blocks/procs without self-type-binding.
-
-<img width="431" alt="Type error caused by self-type-binding" src="https://user-images.githubusercontent.com/139089/194706843-de2eb2b2-8524-40a9-9e70-96824236469a.png">
-
-The `proc` in the example above has self-type-binding `[self: String]`, and it cannot be passed to `#yield_self` method where the required block is without self-type-binding.
-
-## Better multiple assignment support
-
-There are two improvements related to multiple assignments.
-
-Multiple assignments in block parameters are now supported.
+Type assertion allows declaring type of an expression inline, without introducing new local variable with `@type var` annotation.
 
 ```ruby
-# @type var hash: Hash[Symbol, [Integer, String]]
-hash.each do |key, (number, string)|
-  # number is Integer and string is String
+array = [] #: Array[String]
+
+path = nil #: Pathname?
+```
+
+The type of `array` is `Array[String]`, instead of `Array[untyped]`. And the type of `path` is `Pathname?` instead of `nil`. This is useful especially initializing local variables with empty collection or `nil`. The syntax won't look great but this is because of the limitation of comment syntax in Ruby -- it doesn't allow writing a comment in the middle of lines.
+
+Type application is for generic method calls.
+
+```ruby
+table = accounts.each_with_object({}) do |account, table| #$ Hash[String, Account]
+  table[account.email] = account
 end
 ```
 
-Multiple assignment with union type right hand side can be supported. This happens typically with conditionals.
+The `each_with_object` method has `[T] (T) { (Account, T) -> void } -> T`, and the type application syntax directly specifies the type of `T`. So the resulting type is `(Hash[String, Account]) { (Account, Hash[String, Account]) -> void } -> Hash[String, Account]`.
 
-```ruby
-x, y = test ? [1, "foo"] : [:symbol, nil]
-```
+The detail of the new syntaxes are explained in [the proposal](https://hackmd.io/@soutaro/BkuARMSXj).
 
-The right hand side of the multiple assignment is a union type, `[Integer, String] | [Symbol, nil]`, and Steep 1.2 distributes the union over the tuples, `[Integer | Symbol, String?]`. The `x` and `y` local variables will have type of `Integer | Symbol` and `String?`.
+## Performance improvement
 
-## `steep checkfile` command
+Type checking performance of Ruby code is significantly improved since Steep 1.2, up to 2x faster. :rocket:
 
-The new subcommand is to support integrations to editors, not based on LSP.
-
-The editor will run the command on open files, Steep type checks given files, and editor will show the diagnostics on its buffers. Without some of the advanced features like completion, but easier to integrate.
-
-See [the spec](https://hackmd.io/8oBsfmIjQGKRCOJnYdzbvg?view) for details.
-
-## Upgrading
-
-One note about upgrading to Steep 1.2 from 1.1.x is performance degrade. Unfortunately, 1.2.0 runs roughly two times slower than 1.1.1. I haven't found possible changes to improve the performance enough.
+It is done by optimizing type checking core and using `#fork` instead of `#spawn` if available to start worker processes. Note that if you specify `--steep-command` commandline option, it may be unnecessary, and using it forces using `#spawn` even if `#fork` is available. (The command is left because I'm using the option for profiling -- `$ bundle exec steep check --steep-command=bin/steep-prof`.)
 
 ## Known issues
 
-* Type narrowing with method calls on *case-when* has problems. Will be fixed in 1.3.
+* Type narrowing with method calls on *case-when* has problems. Will be fixed in 1.4.
