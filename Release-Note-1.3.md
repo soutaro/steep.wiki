@@ -47,3 +47,4 @@ It is done by optimizing type checking core and using `#fork` instead of `#spawn
 ## Known issues
 
 * Type narrowing with method calls on *case-when* has problems. Will be fixed in 1.4.
+* No editor completion inside type annotation comments. Will be supported in 1.4.
