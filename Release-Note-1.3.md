@@ -1,4 +1,4 @@
-**Steep `1.3.0.pre.2` is the latest version of Steep 1.3.**
+**Steep `1.3.0` is the latest version of Steep 1.3.**
 
 Some of the highlights in Steep 1.3 are:
 
@@ -6,8 +6,10 @@ Some of the highlights in Steep 1.3 are:
 2. Add type application syntax ([#670](https://github.com/soutaro/steep/pull/670))
 3. Performance improvement ([#664](https://github.com/soutaro/steep/pull/664), [\#671](https://github.com/soutaro/steep/pull/671), [\#673](https://github.com/soutaro/steep/pull/673), [\#674](https://github.com/soutaro/steep/pull/674))
 
+You can install it with `$ gem install steep` or using Bundler.
+
 ```
-gem 'steep', '~> 1.3.0.pre'
+gem 'steep', '~> 1.3.0'
 ```
 
 See the [CHANGELOG](https://github.com/soutaro/steep/blob/master/CHANGELOG.md) for the details.
