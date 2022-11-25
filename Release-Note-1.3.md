@@ -50,3 +50,9 @@ It is done by optimizing type checking core and using `#fork` instead of `#spawn
 
 * Type narrowing with method calls on *case-when* has problems. Will be fixed in 1.4.
 * No editor completion inside type annotation comments. Will be supported in 1.4.
+
+## New diagnostic
+
+* `Ruby::FalseAssertion` A type assertion in Ruby code always fails.
+* `Ruby::UnexpectedTypeArgument`, `Ruby::InsufficientTypeArgument`, `Ruby::TypeArgumentMismatchError` A type application in Ruby code has errors.
+* `Signature::InheritModuleError` A class declaration in RBS inherits a module.
