@@ -16,7 +16,7 @@ See the [CHANGELOG](https://github.com/soutaro/steep/blob/master/CHANGELOG.md) f
 
 Steep 1.4 works with RBS 3.0, which ships with two new language constructs.
 
-```
+```rbs
 # `use` directive gives shorter names to a type name that is defined inside deep module nesting
 use RBS::TypeName
 
