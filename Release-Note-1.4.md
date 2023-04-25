@@ -4,10 +4,10 @@ Some of the highlights in Steep 1.4 are:
 * Better completion for RBS
 * Signature help in Ruby code
 
-You can install it with `$ gem install steep --pre` or using Bundler.
+You can install it with `$ gem install steep` or using Bundler.
 
 ```rb
-gem 'steep', '~> 1.4.0'
+gem 'steep', require: false
 ```
 
 See the [CHANGELOG](https://github.com/soutaro/steep/blob/master/CHANGELOG.md) for the details.
