@@ -2,9 +2,9 @@
 
 Some of the highlights in Steep 1.5 are:
 
-* Completion in RBS inside Ruby comments
-* Better flow-sensitive typing analysis
-* 
+* LSP *Go to type definition* feature ([#784](https://github.com/soutaro/steep/pull/784))
+* Better flow-sensitive typing analysis ([#783](https://github.com/soutaro/steep/issues/783))
+* Completion in RBS inside Ruby comments ([#818](https://github.com/soutaro/steep/pull/818))
 
 You can install it with `$ gem install steep` or using Bundler.
 
@@ -13,6 +13,12 @@ gem 'steep', require: false
 ```
 
 See the [CHANGELOG](https://github.com/soutaro/steep/blob/master/CHANGELOG.md) for the details.
+
+## LSP *Go to type definition* feature
+
+## Better flow-sensitive typing analysis
+
+## Completion in RBS inside Ruby comments
 
 
 ## Ruby diagnostics changes
