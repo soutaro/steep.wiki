@@ -1,15 +1,17 @@
-**This is a draft of the release note. Steep 1.5 is not released yet.**
+**Steep 1.5 is pre-released version.**
 
 Some of the highlights in Steep 1.5 are:
 
-* *Go to type definition* feature ([#784](https://github.com/soutaro/steep/pull/784))
+* SignatureHelp improvements ([\#850](https://github.com/soutaro/steep/pull/850), [\#863](https://github.com/soutaro/steep/pull/863))
+* Completion for keyword arguments ([\#851](https://github.com/soutaro/steep/pull/851), [\#865](https://github.com/soutaro/steep/pull/865))
 * Better flow-sensitive typing analysis ([#783](https://github.com/soutaro/steep/issues/783))
 * Completion in RBS inside Ruby comments ([#818](https://github.com/soutaro/steep/pull/818))
+* *Go to type definition* feature ([#784](https://github.com/soutaro/steep/pull/784))
 
-You can install it with `$ gem install steep` or using Bundler.
+You can install it with `$ gem install steep --pre` or using Bundler.
 
 ```rb
-gem 'steep', require: false
+gem 'steep', '~> 1.5.0.pre', require: false
 ```
 
 See the [CHANGELOG](https://github.com/soutaro/steep/blob/master/CHANGELOG.md) for the details.
