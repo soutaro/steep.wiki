@@ -1,5 +1,3 @@
-**Steep 1.5 is pre-released version.**
-
 Some of the highlights in Steep 1.5 are:
 
 * Method call editor assistant improvements ([\#850](https://github.com/soutaro/steep/pull/850), [\#851](https://github.com/soutaro/steep/pull/851), [\#863](https://github.com/soutaro/steep/pull/863), [\#865](https://github.com/soutaro/steep/pull/865))
@@ -10,10 +8,10 @@ Some of the highlights in Steep 1.5 are:
 
 Please read the [upgrading guide](#upgrading-guide) for upgrading from earlier version of Steep.
 
-You can install it with `$ gem install steep --pre` or using Bundler.
+You can install it with `$ gem install steep` or using Bundler.
 
 ```rb
-gem 'steep', '~> 1.5.0.pre', require: false
+gem 'steep', '~> 1.5.0', require: false
 ```
 
 See the [CHANGELOG](https://github.com/soutaro/steep/blob/master/CHANGELOG.md) for the details.
