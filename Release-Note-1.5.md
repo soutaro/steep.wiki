@@ -6,6 +6,9 @@ Some of the highlights in Steep 1.5 are:
 * Better flow-sensitive typing analysis ([#783](https://github.com/soutaro/steep/issues/783))
 * Completion in RBS inside Ruby comments ([#818](https://github.com/soutaro/steep/pull/818))
 * *Go to type definition* feature ([#784](https://github.com/soutaro/steep/pull/784))
+* Ruby code diagnostics template update ([\#871](https://github.com/soutaro/steep/pull/871))
+
+Please read the [upgrading guide](#upgrading-guide) for upgrading from earlier version of Steep.
 
 You can install it with `$ gem install steep --pre` or using Bundler.
 
@@ -106,6 +109,40 @@ You have to trigger the completion (`Ctrl-Space` in VSCode) explicitly to show t
 ![type-definition](https://github.com/soutaro/steep/assets/139089/cac2c7fa-f06f-4bf3-828e-4d74dc670fe5)
 
 It's different from *Go to Definition* (jumping to RBS method definition from method calls) or *Go to Implementation* (jumping to method implementation). It may be less frequently used compared to them, but also important to inspect the type of a node.
+
+## Ruby code diagnostics template update
+
+Steep provides five Ruby code diagnostics templates.
+
+1. `default` template checks if your code is compatible with RBS type definitions, including use-sites
+2. `lenient` template checks if your code defines classes/modules/methods compatible with respect to your RBS definitions (only definition-site)
+3. `strict` template checks more detail of your Ruby code, helping to make your code (almost) type-safe
+4. `silent` template ignores all diagnostics, use this for the case you just want code navigation features
+5. `all_error` template makes all diagnostics error
+
+Our recommendation is using `strict` template, but if you want less errors reported try `default` or `lenient` template.
+
+## Upgrading guide
+
+Diagnostics templates are updated. Using the same `Steepfile` would produce different results than earlier versions of Steep.
+
+Feel free to ignore diagnostics if you feel they doesn't help.
+
+```ruby
+D = Steep::Diagnostic
+
+target :app do
+  # Add the diagnostic configuration
+
+  # Based on `default` config, with your customization
+  configure_code_diagnostics(D::Ruby.default) do |config|
+    config[D::Ruby::NoMethod] = nil                            # `nil` to ignore the diagnostic
+    config[Ruby::UnreachableBranch] = :hint                    # Or you can specify `:error`, `:warning`, `:information`, or `:hint`
+  end
+end
+```
+
+If you are not sure, use `strict` template and see the results to find the diagnostics you don't want.
 
 ## Ruby diagnostics changes
 
