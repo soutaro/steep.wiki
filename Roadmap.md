@@ -2,8 +2,6 @@ This is a quick list of features and the planned version numbers to ship the fea
 
 # 1.6
 
-* ????
-
 # Future
 
 This is features without specific plan of release.
@@ -12,6 +10,8 @@ This is features without specific plan of release.
 * Variables over method parameter types
 * Top type assumption
 * Inline RBS declaration
+* Untyped Ruby code support
+* ruby-lsp integration
 
 ----
 
