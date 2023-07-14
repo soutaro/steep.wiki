@@ -1,10 +1,8 @@
 This is a quick list of features and the planned version numbers to ship the feature.
 
-# 1.4
+# 1.6
 
-* Better completion in RBS
-* Type name completion in inline type annotations
-* `...` syntax support
+* ????
 
 # Future
 
@@ -13,14 +11,23 @@ This is features without specific plan of release.
 * Better type-case on union with method return type
 * Variables over method parameter types
 * Top type assumption
-* Ruby >3 syntax
 * Inline RBS declaration
-* Ractor based concurrency
-* `steep watch` with interactive filtering
 
 ----
 
 # Released versions
+
+## [[Release-Note-1.5]]
+
+* SignatureHelp improvements
+* Keyword arguments completion
+* Unreachable branch detection
+* Type name completion in inline type annotations
+
+## [[Release-Note-1.4]]
+
+* Better completion in RBS
+* `...` syntax support
 
 ## [[Release-Note-1.3]]
 
