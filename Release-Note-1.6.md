@@ -1,4 +1,4 @@
-**The latest version of Steep 1.6 is `pre.2`.**
+**Steep 1.6 is a pre-released version.**
 
 Some of the highlights in Steep 1.6 are:
 
