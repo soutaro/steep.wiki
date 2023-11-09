@@ -1,5 +1,3 @@
-**Steep 1.6 is a pre-released version.**
-
 Some of the highlights in Steep 1.6 are:
 
 * Improved text synchronization with LSP ([\#934](https://github.com/soutaro/steep/pull/934), [\#935](https://github.com/soutaro/steep/pull/935), [\#936](https://github.com/soutaro/steep/pull/936))
@@ -7,10 +5,10 @@ Some of the highlights in Steep 1.6 are:
 * Make `nil` is not `NilClass` ([\#920](https://github.com/soutaro/steep/pull/920))
 * Improved type name completion with module/class aliases ([\#923](https://github.com/soutaro/steep/pull/923))
 
-You can install it with `$ gem install steep --pre` or using Bundler.
+You can install it with `$ gem install steep` or using Bundler.
 
 ```rb
-gem 'steep', require: false, '~> 1.6.0.pre'
+gem 'steep', require: false, '~> 1.6.0'
 ```
 
 See the [CHANGELOG](https://github.com/soutaro/steep/blob/master/CHANGELOG.md) for the details.
