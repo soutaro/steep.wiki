@@ -67,4 +67,6 @@ end
 
 ## Delete unnecessary files from gem package
 
-[We deleted `sig` folder]() that contains RBS type definition of Steep itself.
+[We deleted `sig` folder from the gem package](https://github.com/soutaro/steep/pull/1155) that contains RBS type definition of Steep itself. We usually don't need them, because Steep is not a library. (You can `require` some files technically, but no one assumes it makes some sense...)
+
+We also deleted `Gemfile`, `Gemfile.lock`, and [test scripts]([#962](https://github.com/soutaro/steep/pull/962)). It would silence some vulnerability scanners.
