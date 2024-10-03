@@ -5,10 +5,10 @@ Some of the highlights in Steep 1.8 are:
 * Support optional keys in record types ([#1223](https://github.com/soutaro/steep/pull/1223))
 * Ignore type assertions for compatibility with rbs-inline ([#1179](https://github.com/soutaro/steep/pull/1179), [#1176](https://github.com/soutaro/steep/pull/1176))
 
-You can install it with `$ gem install steep --pre` or using Bundler.
+You can install it with `$ gem install steep` or using Bundler.
 
 ```rb
-gem 'steep', require: false, '~> 1.8.0.pre'
+gem 'steep', require: false, '~> 1.8.0'
 ```
 
 See the [CHANGELOG](https://github.com/soutaro/steep/blob/master/CHANGELOG.md) for the details.
