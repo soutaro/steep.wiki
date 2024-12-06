@@ -1,5 +1,3 @@
-# WIP
-
 Some of the highlights in Steep 1.9 are:
 
 * Steepfile DSL update
