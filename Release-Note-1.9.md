@@ -5,6 +5,7 @@ Some of the highlights in Steep 1.9 are:
 * Steepfile DSL update
 * IDE type checking experience improvement
 * `steep check` command overhaul
+* `steep validate` deprecation
 * `implicitly-returns-nil` support 
 * Automatic `rbs collection install` on start up
 * ...
@@ -59,7 +60,43 @@ Targets and groups are used to define LSP experience and in commandline options.
 
 ## IDE type checking experience
 
-**PRs**: [#1308](https://github.com/soutaro/steep/pull/1308), 
+**PRs**: [#1308](https://github.com/soutaro/steep/pull/1308), [#1340](https://github.com/soutaro/steep/pull/1340)
+
+For better performance, Steep language server now type checks open targets/groups on type definition changes. This improves the responsiveness from the change of a type definition to type checking completion.
+
+This also means files that belongs to closed targets/groups are skipped, and type errors in them are ignored. To mitigate this issue, two commands are added in VSCode extension.
+
+<img width="694" alt="スクリーンショット 2024-12-06 16 20 16" src="https://github.com/user-attachments/assets/a4338faf-140a-4006-8d86-c2d7a231bb1f">
+
+The new `Type check project` and `Type check groups` commands allows triggering type checking manually. When you want to type check all of your project, run `Type check project`. You can also type check some of the targets/groups with `Type check groups` command.
+
+If your project is big enough, define a few targets and as many groups as you can organize your code base so that each group contain strongly coupled pieces of code. On-the-fly type checking works inside groups, and you will run whole project type checking less frequently.
+
+## `steep check` command overhaul
+
+**PRs**: [#1308](https://github.com/soutaro/steep/pull/1308), [#1387](https://github.com/soutaro/steep/pull/1387)
+
+This is also for performance improvement. `steep check` command now accepts `--group` option to type check a group (or a target).
+
+```
+$ steep check --group=app.models      # Type check files in app.models group
+$ steep check --group=app.*           # Type check files in all groups in app and the target itself
+$ steep check --group=app             # Type check files in target itself, but not in groups in the target
+```
+
+This will help running `steep check` parallel in CI environment, for quicker CI response. 
+
+## `steep validate` deprecation
+
+**PRs**: [#1308](https://github.com/soutaro/steep/pull/1308), [#1346](https://github.com/soutaro/steep/pull/1346)
+
+`steep validate` command is deprecated and you can use `steep check` with `--validate` command.
+
+```
+$ steep check --no-type-check --validate=library        # Skip type checking, validate all RBS files from libraries too
+```
+
+`--validate=library` is equivalent to the old `steep validate` command. This validates RBS files from libraries too. I don't recommend strongly this option, because errors are rarely detected from library signatures. The default is `--validate=group` and I think the option is sufficient for most projects.
 
 ## New diagnostics
 
