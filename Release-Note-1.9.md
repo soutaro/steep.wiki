@@ -7,8 +7,6 @@ Some of the highlights in Steep 1.9 are:
 * `steep check` command overhaul
 * `steep validate` deprecation
 * `implicitly-returns-nil` support 
-* Automatic `rbs collection install` on start up
-* ...
 
 You can install it with `$ gem install steep` or using Bundler.
 
@@ -98,5 +96,24 @@ $ steep check --no-type-check --validate=library        # Skip type checking, va
 
 `--validate=library` is equivalent to the old `steep validate` command. This validates RBS files from libraries too. I don't recommend strongly this option, because errors are rarely detected from library signatures. The default is `--validate=group` and I think the option is sufficient for most projects.
 
+## `implicitly-returns-nil` support
+
+**PRs**: [#1258](https://github.com/soutaro/steep/pull/1258)
+
+`implicitly-returns-nil` annotation in RBS is supported. This causes a lot of additional type errors around `Array` and `Hash`.
+
+```ruby
+a = [1,2,3]
+a[0] + 1          # a[0] may be `nil`, and type error is reported
+```
+
+> This might be too strict for most programs. I'm thinking of if adding a type checking option helps.
+
 ## New diagnostics
 
+Four new diagnostics are introduced:
+
+* [Ruby::UnannotatedEmptyCollection](https://github.com/soutaro/steep/blob/master/manual/ruby-diagnostics.md#rubyunannotatedemptycollection) ([#1338](https://github.com/soutaro/steep/pull/1338))
+* [Ruby::ClassModuleMismatch](https://github.com/soutaro/steep/blob/master/manual/ruby-diagnostics.md#rubyclassmodulemismatch) ([#1274](https://github.com/soutaro/steep/pull/1274))
+* [Ruby::AnnotationSyntaxError](https://github.com/soutaro/steep/blob/master/manual/ruby-diagnostics.md#rubyannotationsyntaxerror) ([#1384](https://github.com/soutaro/steep/pull/1384))
+* [Ruby::UnknownRecordKey](https://github.com/soutaro/steep/blob/master/manual/ruby-diagnostics.md#rubyunknownrecordkey) ([#1385](https://github.com/soutaro/steep/pull/1385))
