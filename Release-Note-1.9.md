@@ -96,16 +96,24 @@ $ steep check --no-type-check --validate=library        # Skip type checking, va
 
 ## `implicitly-returns-nil` support
 
-**PRs**: [#1258](https://github.com/soutaro/steep/pull/1258)
+**PRs**: [#1258](https://github.com/soutaro/steep/pull/1258), [#1396](https://github.com/soutaro/steep/pull/1396)
 
-`implicitly-returns-nil` annotation in RBS is supported. This causes a lot of additional type errors around `Array` and `Hash`.
+`implicitly-returns-nil` annotation in RBS is supported. This is an opt-in feature target by target basis.
+
+```ruby
+target :lib do
+  implicitly_returns_nil!
+end
+```
+
+This causes a lot of additional type errors around `Array` and `Hash`.
 
 ```ruby
 a = [1,2,3]
 a[0] + 1          # a[0] may be `nil`, and type error is reported
 ```
 
-> This might be too strict for most programs. I'm thinking of if adding a type checking option helps.
+> The `#implicitly_returns_nil!` is added to Steep 1.9.1. Upgrade Steep to use the DSL or it is enabled to all targets.
 
 ## New diagnostics
 
