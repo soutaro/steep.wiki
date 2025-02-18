@@ -113,7 +113,8 @@ a = [1,2,3]
 a[0] + 1          # a[0] may be `nil`, and type error is reported
 ```
 
-> The `#implicitly_returns_nil!` is added to Steep 1.9.1. Upgrade Steep to use the DSL or it is enabled to all targets.
+> [!important]
+> The `#implicitly_returns_nil!` is added to Steepfile in Steep 1.9.1. Steep 1.9.0 enables the feature in all targets, which caused a lot of unexpected type errors.
 
 ## New diagnostics
 
