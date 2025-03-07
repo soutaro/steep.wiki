@@ -17,7 +17,7 @@ See the [CHANGELOG](https://github.com/soutaro/steep/blob/master/CHANGELOG.md) f
 
 ## New diagnostics
 
-* [Ruby::DeprecatredReference](https://github.com/soutaro/steep/blob/master/manual/ruby-diagnostics.md#Ruby::DeprecatredReference)
+* [Ruby::DeprecatedReference](https://github.com/soutaro/steep/blob/master/manual/ruby-diagnostics.md#Ruby::DeprecatedReference)
 * [Ruby::MethodDefinitionInUndeclaredModule](https://github.com/soutaro/steep/blob/master/manual/ruby-diagnostics.md#Ruby::MethodDefinitionInUndeclaredModule)
 * [Ruby::UndeclaredMethodDefinition](https://github.com/soutaro/steep/blob/master/manual/ruby-diagnostics.md#Ruby::UndeclaredMethodDefinition)
 
