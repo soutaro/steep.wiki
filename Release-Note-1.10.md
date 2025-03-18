@@ -6,10 +6,10 @@ Some of the highlights in Steep 1.10 are:
 * Strict type checking on method calls with blocks ([#1530](https://github.com/soutaro/steep/pull/1530))
 * Strict record and tuple subtyping ([#1460](https://github.com/soutaro/steep/pull/1460))
 
-You can install it with `$ gem install steep --pre` or using Bundler.
+You can install it with `$ gem install steep` or using Bundler.
 
 ```rb
-gem 'steep', require: false, '~> 1.10.0.dev'
+gem 'steep', require: false, '~> 1.10.0'
 ```
 
 See the [CHANGELOG](https://github.com/soutaro/steep/blob/master/CHANGELOG.md) for the details.
