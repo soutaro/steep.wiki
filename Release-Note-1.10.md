@@ -9,7 +9,7 @@ Some of the highlights in Steep 1.10 are:
 You can install it with `$ gem install steep` or using Bundler.
 
 ```rb
-gem 'steep', require: false, '~> 1.10.0'
+gem 'steep', '~> 1.10.0', require: false
 ```
 
 See the [CHANGELOG](https://github.com/soutaro/steep/blob/master/CHANGELOG.md) for the details.
