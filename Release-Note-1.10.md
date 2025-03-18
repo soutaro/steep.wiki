@@ -24,7 +24,7 @@ It forks the type check workers from the first type check worker, not from the m
 
 ## Deprecation warnings
 
-**PRs*: [#1513](https://github.com/soutaro/steep/pull/1513), [#1518](https://github.com/soutaro/steep/pull/1518)
+**PRs**: [#1513](https://github.com/soutaro/steep/pull/1513), [#1518](https://github.com/soutaro/steep/pull/1518)
 
 `%a{deprecated}` (and `%a{steep:deprecated}`) annotation are supported in Steep.
 
