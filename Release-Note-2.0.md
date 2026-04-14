@@ -5,6 +5,7 @@ Some of the highlights in Steep 2.0 are:
 * Inline RBS Declaration
 * `steep server` command
 * `steep query` command
+* `steep check -e` command
 
 You can install it with `$ gem install steep` or using Bundler.
 
@@ -32,8 +33,6 @@ Then you can write the inline RBS declaration comments for type checking your so
 See [inline.md in RBS repo](https://github.com/ruby/rbs/blob/master/docs/inline.md) for the details of supported syntaxes.
 
 ## `steep server`
-
-## `steep server` command
 
 Steep 2.0 introduces a daemon server that keeps the RBS environment loaded in memory for faster type checking.
 
@@ -63,6 +62,31 @@ $ steep query definition Steep::Services::SignatureService#apply_changes
 ```
 
 Steep 2.0 provides `steep query hover` and `steep query definition` commands for the type of expression and definition locations.
+
+## `steep check -e`
+
+`steep check` with `-e` option allows type checking Ruby expression from the command line.
+
+```
+$ steep check -e "1+true"
+# Type checking expression:
+
+(expression):1:0: [error] Cannot find compatible overloading of method `+` of type `::Integer`
+│ Method types:
+│   def +: (::Integer) -> ::Integer
+│        | (::Float) -> ::Float
+│        | (::Rational) -> ::Rational
+│        | (::Complex) -> ::Complex
+│
+│ Diagnostic ID: Ruby::UnresolvedOverloading
+│
+└ 1+true
+  ~~~~~~
+
+Detected 1 problem from 1 expression
+```
+
+The command will help you quickly type check a Ruby expression without editing files.
 
 ## Diagnostics updates
 
