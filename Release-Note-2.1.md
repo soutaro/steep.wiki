@@ -1,5 +1,3 @@
-**The latest version of Steep 2.1 is `2.1.0`.**
-
 Some of the highlights in Steep 2.1 are:
 
 * `steep check` and `steep query` connect to `steep langserver` ([#2273](https://github.com/soutaro/steep/pull/2273))
